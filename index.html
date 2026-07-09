@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advisor · Handbook Builder — In-App Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#84C444;--green-d:#6fae33;--green-l:#eef7e3;
+    --navy:#1A1F2E;--amber:#F5A623;
+    --ink:#1f2430;--muted:#6b7280;--line:#e6e8ec;--bg:#f4f6f8;--card:#fff;
+    --req:#1A1F2E;--best:#2f7db5;--custom:#7A5AF8;--opt:#9aa3b2;
+    --flag:#d64545;
+    --shadow:0 1px 2px rgba(20,24,40,.05),0 6px 20px rgba(20,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+  button{font-family:inherit;cursor:pointer}
+  .app{display:flex;min-height:100vh}
+
+  /* ---------- SIDEBAR ---------- */
+  .side{width:236px;background:#fff;border-right:1px solid var(--line);flex:none;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:9px;padding:16px 18px 12px}
+  .leaf{width:30px;height:30px;border-radius:50%;background:var(--green-l);display:flex;align-items:center;justify-content:center;flex:none}
+  .leaf svg{width:17px;height:17px}
+  .brand .bt{line-height:1.05}
+  .brand .bt b{font-size:12.5px;font-weight:700;color:var(--navy);letter-spacing:.2px;display:block}
+  .brand .bt i{font-size:12.5px;font-weight:700;color:var(--green);font-style:italic}
+  .navlbl{font-size:11px;color:#9aa1ad;padding:8px 20px 4px;letter-spacing:.4px}
+  .nav{flex:1;overflow-y:auto;padding:2px 12px 12px}
+  .nav a{display:flex;align-items:center;gap:11px;padding:8px 11px;border-radius:9px;color:#3d4351;
+    text-decoration:none;font-size:13.2px;font-weight:500;margin-bottom:1px;white-space:nowrap}
+  .nav a svg{width:17px;height:17px;flex:none;stroke:#5b616e;stroke-width:1.7;fill:none}
+  .nav a:hover{background:#f5f7f9}
+  .nav a.active{background:#eef0f3;color:var(--navy);font-weight:600}
+  .nav a.active svg{stroke:var(--navy)}
+  .nav a.hb.active{background:var(--green-l);color:#3f6a12}
+  .nav a.hb.active svg{stroke:var(--green-d)}
+  .newbadge{margin-left:auto;background:var(--green);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px;letter-spacing:.5px}
+  .userbox{border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
+  .ua{width:30px;height:30px;border-radius:50%;background:#e9edf2;color:#54607a;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .userbox .un{font-size:12.5px;font-weight:600;color:var(--navy)}
+  .userbox .ue{font-size:11px;color:var(--muted)}
+
+  /* ---------- MAIN ---------- */
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .banner{background:var(--amber);color:#3b2a05;display:flex;align-items:center;gap:9px;padding:9px 20px;font-size:13px;font-weight:600}
+  .banner .rt{margin-left:auto;background:#2b2412;color:#fff;border:none;border-radius:8px;padding:7px 13px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid var(--line);background:#fff}
+  .topbar .collapse{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#6b7280;font-size:15px}
+  .topbar .sp{flex:1}
+  .topbar .ic{width:32px;height:32px;border-radius:8px;border:none;background:none;color:#6b7280;font-size:15px}
+
+  .content{padding:26px 30px 80px;max-width:1080px;width:100%;margin:0 auto}
+  h1{font-size:26px;font-weight:800;margin:0 0 3px;color:var(--navy)}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+  .btn{border:none;border-radius:9px;font-weight:600;font-size:13.5px;padding:10px 16px;display:inline-flex;align-items:center;gap:8px}
+  .btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green-d)}
+  .btn-ol{background:#fff;border:1px solid var(--line);color:var(--navy)}.btn-ol:hover{border-color:var(--green)}
+  .btn-nv{background:var(--navy);color:#fff}.btn-nv:hover{background:#2b3245}
+  .rowflex{display:flex;align-items:center;gap:12px}
+  .headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  .pad{padding:20px 22px}
+
+  /* status pills */
+  .pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;display:inline-block}
+  .pill.pub{background:#e7f5d8;color:#4f7a1f}
+  .pill.draft{background:#eef0f3;color:#6b7280}
+  .pill.review{background:#fdeede;color:#b7791f}
+
+  /* library table */
+  table.lib{width:100%;border-collapse:collapse}
+  table.lib th{text-align:left;font-size:11.5px;color:#8a919e;font-weight:600;padding:0 12px 12px;border-bottom:1px solid var(--line)}
+  table.lib td{padding:15px 12px;border-bottom:1px solid #f0f2f5;font-size:13.4px;vertical-align:middle}
+  table.lib tr:last-child td{border-bottom:none}
+  .hbname{font-weight:600;color:var(--navy)}
+  .hbname small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+  .search{width:260px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:13px;background:#fbfcfd}
+
+  /* ---------- WIZARD ---------- */
+  .stepper{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+  .stp{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12.6px;color:var(--muted);font-weight:500}
+  .stp .n{width:20px;height:20px;border-radius:50%;background:#e7ebf1;color:#7c8494;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .stp.active{border-color:var(--green);color:var(--navy);font-weight:600}
+  .stp.active .n{background:var(--green);color:#fff}
+  .stp.done .n{background:var(--green-l);color:var(--green-d)}
+  .stp.done{color:#3d4351}
+
+  .card h2{font-size:16.5px;margin:0 0 3px;color:var(--navy);display:flex;align-items:center;gap:9px}
+  .card .cdesc{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .prefill{display:inline-flex;align-items:center;gap:7px;background:var(--green-l);color:#3f6a12;font-size:12px;font-weight:600;padding:6px 12px;border-radius:20px;margin-bottom:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .fld{margin-bottom:15px}
+  .fld label{display:block;font-weight:500;font-size:13px;margin-bottom:6px;color:#2b3140}
+  .fld .help{color:var(--muted);font-size:11.5px;margin-top:4px}
+  .tok{display:inline-block;background:#f0edfb;color:var(--custom);font-size:10.5px;font-weight:600;font-family:ui-monospace,Menlo,monospace;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
+  input[type=text],input[type=number],select,textarea{width:100%;font-family:inherit;font-size:13.4px;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fbfcfd}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(132,196,68,.15)}
+  select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%236b7280' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}
+  .drop{border:2px dashed #cfd5df;border-radius:11px;padding:18px;text-align:center;color:var(--muted);background:#fbfcfd;cursor:pointer;font-size:12.5px}
+  .drop:hover{border-color:var(--green);background:#f7fbf1;color:var(--green-d)}
+  .drop img{max-height:52px;margin-bottom:6px;border-radius:6px}
+  .tokprev{background:#12160f;color:#e8f1dc;border-radius:11px;padding:15px 17px;font-size:13px;line-height:1.75}
+  .tokprev h4{margin:0 0 8px;color:#9fb98a;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+  .tokprev .v{color:var(--green);font-weight:600}
+
+  .srow{display:grid;grid-template-columns:1fr 150px 40px;gap:12px;align-items:center;margin-bottom:10px}
+  .srow .rm{background:#fbecec;color:var(--flag);border:1px solid #f3d4d4;border-radius:8px;height:40px;font-size:15px;font-weight:700}
+  .addrow{background:var(--green-l);color:var(--green-d);border:1px dashed var(--green);border-radius:9px;padding:10px;width:100%;font-weight:600;font-size:13px}
+  .statbar{display:flex;gap:26px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .statbar .s b{display:block;font-size:22px;color:var(--navy)}
+  .statbar .s span{font-size:11.5px;color:var(--muted)}
+
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;padding:5px 11px;border-radius:20px;border:1px solid transparent}
+  .dot{width:8px;height:8px;border-radius:50%}
+  .b-req{background:#eceef2;color:var(--req)}.b-req .dot{background:var(--req)}
+  .b-best{background:#e9f2f9;color:var(--best)}.b-best .dot{background:var(--best)}
+  .b-custom{background:#f0edfb;color:var(--custom)}.b-custom .dot{background:var(--custom)}
+  .b-opt{background:#f0f2f5;color:var(--opt)}.b-opt .dot{background:var(--opt)}
+  ul.toc{list-style:none;margin:0;padding:0}
+  ul.toc li{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #f0f2f5}
+  ul.toc li:last-child{border-bottom:none}
+  .toc .name{flex:1;font-size:13.4px;font-weight:500}
+  .toc .name small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+  .toc .edit{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--navy)}
+  .toc .edit:hover{border-color:var(--green);color:var(--green-d)}
+  .sw{position:relative;width:40px;height:23px;flex:none}
+  .sw input{opacity:0;width:0;height:0;position:absolute}
+  .sl{position:absolute;inset:0;background:#cdd4df;border-radius:20px;transition:.2s;cursor:pointer}
+  .sl::before{content:"";position:absolute;height:17px;width:17px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+  .sw input:checked + .sl{background:var(--green)}
+  .sw input:checked + .sl::before{transform:translateX(17px)}
+  .sw input:disabled + .sl{background:var(--navy);opacity:.5;cursor:not-allowed}
+
+  /* editor + review */
+  .ew{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+  @media(max-width:900px){.ew{grid-template-columns:1fr}}
+  .toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .toolbar select{width:auto;padding:8px 30px 8px 11px;font-size:12.5px}
+  .doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-size:13.6px;line-height:1.85;min-height:300px}
+  .doc h3{font-size:15px;margin:0 0 10px}
+  .doc .mtok{background:#f0edfb;color:var(--custom);font-weight:600;border-radius:5px;padding:0 5px;font-size:12.6px}
+  .hl{border-radius:3px;padding:0 2px;cursor:pointer}
+  .reviewed .hl-flag{background:#fbe3e3;box-shadow:inset 0 -2px 0 var(--flag)}
+  .reviewed .hl-gram{background:#e6f0f8;box-shadow:inset 0 -2px 0 var(--best)}
+  .reviewed .hl-tone{background:#eef7e5;box-shadow:inset 0 -2px 0 var(--green)}
+  .hl.act{outline:2px solid var(--navy);outline-offset:1px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}
+  .panel .ph{background:var(--navy);color:#fff;padding:12px 15px}
+  .panel .ph b{font-size:13.5px}.panel .ph span{display:block;font-size:11px;color:#c2c8d4;margin-top:2px}
+  .panel .empty{padding:30px 18px;text-align:center;color:var(--muted);font-size:12.5px}
+  .summary{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:11px}
+  .summary .s{display:flex;align-items:center;gap:5px;font-weight:600}
+  .rcard{border:1px solid var(--line);border-left-width:4px;border-radius:9px;padding:11px 12px;margin:8px}
+  .rcard.flag{border-left-color:var(--flag)}.rcard.gram{border-left-color:var(--best)}.rcard.tone{border-left-color:var(--green)}
+  .rtag{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .rcard.flag .rtag{color:var(--flag)}.rcard.gram .rtag{color:var(--best)}.rcard.tone .rtag{color:var(--green-d)}
+  .rcard .q{font-size:12.5px;font-weight:600;margin:5px 0}
+  .rcard .ex{font-size:12px;color:#39414f;margin:0 0 8px}
+  .rcard a.law{font-size:11.5px;font-weight:600;color:var(--best);text-decoration:none}.rcard a.law:hover{text-decoration:underline}
+  .rcard .acts{display:flex;gap:7px;margin-top:8px}
+  .rcard .acts button{font-size:11px;font-weight:600;border-radius:7px;padding:5px 9px;border:1px solid var(--line);background:#fff}
+  .rcard .acts .fix{background:var(--green);border-color:var(--green);color:#fff}
+  .escal{margin:8px;background:#fff8ec;border:1px solid #f5e2bf;border-radius:9px;padding:11px 12px;font-size:12px;color:#6b5320}
+  .escal b{color:#8a6a15}.escal .row{display:flex;align-items:center;gap:9px;margin-top:9px}
+
+  /* publish */
+  .cover{border:1px solid var(--line);border-radius:12px;padding:34px 26px;text-align:center;background:linear-gradient(160deg,#fbfdf7,#f2f7ea)}
+  .cover .logo{width:60px;height:60px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px}
+  .cover h3{font-size:20px;margin:0 0 4px;color:var(--navy)}
+  .cover p{color:var(--muted);margin:2px 0;font-size:13px}
+  .checklist{list-style:none;padding:0;margin:16px 0 0}
+  .checklist li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eef1f5;font-size:13px}
+  .checklist li .ck{color:var(--green-d);font-weight:800}
+
+  .wbtns{display:flex;justify-content:space-between;margin-top:22px}
+  .note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:12px 15px;font-size:12.6px;color:#3a4150;margin-bottom:16px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(18px);opacity:0;background:var(--navy);color:#fff;padding:11px 17px;border-radius:10px;font-size:13px;transition:.25s;z-index:100;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .mockflag{position:fixed;top:8px;right:12px;background:rgba(26,31,46,.9);color:#fff;font-size:10.5px;font-weight:600;padding:4px 10px;border-radius:14px;z-index:60;letter-spacing:.4px}
+</style>
+</head>
+<body>
+<div class="mockflag">NON-FUNCTIONAL MOCKUP</div>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="brand">
+      <span class="leaf"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21c-4-1-7-4-7-9 0-4 3-8 7-9 0 4 4 5 4 9 0 3-2 8-4 9z" fill="#84C444"/><path d="M12 21V8" stroke="#3f6a12" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+      <span class="bt"><b>PEOPLE PROCESSES</b><i>ADVISOR</i></span>
+    </div>
+    <div class="navlbl">Navigation</div>
+    <nav class="nav">
+      <a><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+      <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>Company Info</a>
+      <a><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Audits</a>
+      <a><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/></svg>HR Planning</a>
+      <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z" fill="#5b616e" stroke="none"/></svg>Updates</a>
+      <a><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Job Profiles</a>
+      <a><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>Company Documents</a>
+      <a><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4-3 8-7 10-4-2-7-6-7-10V6z"/></svg>Custom Policies</a>
+      <a class="hb active" onclick="showLib()"><svg viewBox="0 0 24 24"><path d="M5 4h9a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M16 6h3v14H8"/></svg>Handbooks<span class="newbadge">NEW</span></a>
+      <a><svg viewBox="0 0 24 24"><path d="M4 5h11v14H4zM15 8h5v11H9"/></svg>Mineral</a>
+      <a><svg viewBox="0 0 24 24"><path d="M12 4L3 8l9 4 9-4zM6 10v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Academy</a>
+      <a><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Consultations</a>
+      <a><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M4 20c0-3 2-5 5-5s5 2 5 5M16 6a3 3 0 0 1 0 6M20 20c0-2-1-4-3-4.5"/></svg>Employees</a>
+      <a><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="16" width="6" height="4" rx="1"/><rect x="15" y="16" width="6" height="4" rx="1"/><path d="M12 7v4M6 16v-2h12v2"/></svg>Accountability Chart</a>
+    </nav>
+    <div class="userbox">
+      <span class="ua">RA</span>
+      <div><div class="un">Rhamy Alejeal</div><div class="ue">Business Partner</div></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="banner">
+      <span>⚠︎ Viewing as <b>Accountable Numbers</b> (Original: Rhamy Alejeal)</span>
+      <button class="rt">⤶ Return to BP Dashboard</button>
+    </div>
+    <div class="topbar">
+      <button class="collapse">▥</button>
+      <span class="sp"></span>
+      <button class="ic">🐞</button><button class="ic">🔔</button>
+    </div>
+
+    <div class="content" id="content"><!-- injected --></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+const STATES=["Alabama","Arizona","California","Colorado","Florida","Georgia","Illinois","Massachusetts","New Jersey","New York","Tennessee","Texas","Washington","Wisconsin"];
+const POLICIES=[
+  {n:"Equal Employment Opportunity",d:"Federal · required",t:"req",on:true,lock:true},
+  {n:"Anti-Harassment & Anti-Discrimination",d:"Federal + CA/NY addendums",t:"req",on:true,lock:true},
+  {n:"At-Will Employment",d:"Federal baseline",t:"req",on:true,lock:true},
+  {n:"California Meal & Rest Breaks",d:"State addendum · California",t:"req",on:true,lock:true},
+  {n:"New York Paid Family Leave",d:"State addendum · New York",t:"req",on:true,lock:true},
+  {n:"Paid Time Off (PTO)",d:"Company policy · edited",t:"custom",on:true,lock:false},
+  {n:"Remote Work & Hybrid Schedule",d:"Best-practice policy",t:"best",on:true,lock:false},
+  {n:"Progressive Discipline",d:"Best-practice policy",t:"best",on:true,lock:false},
+  {n:"Pet-Friendly Office",d:"Optional policy",t:"opt",on:false,lock:false},
+  {n:"Tuition Reimbursement",d:"Optional policy",t:"opt",on:false,lock:false},
+  {n:"Volunteer Time Off",d:"Optional policy",t:"opt",on:false,lock:false},
+];
+const FINDINGS=[
+  {id:'r1',cls:'flag',tag:'Compliance · High',q:'"Any unused PTO is forfeited… will not be paid out under any circumstances."',
+   ex:"A blanket use-it-or-lose-it forfeiture is unlawful in states where this client has employees. California prohibits forfeiture of earned vacation and requires payout at separation — this conflicts with the CA population.",
+   law:'CA Labor Code §227.3',url:'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=227.3'},
+  {id:'r2',cls:'gram',tag:'Grammar · Technical writing',q:'"…submitted to your supervisor and it is approved based on business needs."',
+   ex:'Unclear pronoun + passive voice. Suggested: "Submit requests to your Supervisor, who approves them based on business needs."',law:'Apply active voice',url:''},
+  {id:'r3',cls:'tone',tag:'Tone',q:'"Failure to comply… will not be tolerated…"',
+   ex:'Reads as punitive. Suggested: "Repeated failure to follow this policy may lead to corrective action."',law:'Adjust tone → Plain language',url:''},
+];
+const badgeClass=t=>({req:'b-req',best:'b-best',custom:'b-custom',opt:'b-opt'}[t]);
+const badgeLabel=t=>({req:'Required',best:'Best Practice',custom:'Custom',opt:'Optional'}[t]);
+
+let STEP=0;
+const STEPS=["Handbook Settings","Employees & States","Table of Contents","Review & Compliance","Publish"];
+
+/* ================= LIBRARY ================= */
+function showLib(){
+  document.querySelector('.nav a.hb').classList.add('active');
+  document.getElementById('content').innerHTML=`
+    <div class="headrow">
+      <div><h1>Handbooks</h1><p class="sub">Build compliant, multi-state handbooks from the People Processes policy library.</p></div>
+      <button class="btn btn-green" onclick="startWizard()">＋ Create Handbook</button>
+    </div>
+    <div class="rowflex" style="margin-bottom:16px">
+      <input class="search" placeholder="Search handbooks…">
+      <span style="color:var(--muted);font-size:12.5px">3 handbooks</span>
+    </div>
+    <div class="card pad">
+      <table class="lib">
+        <tr><th>Handbook</th><th>Type</th><th>Policies</th><th>Status</th><th>Last updated</th><th></th></tr>
+        <tr>
+          <td><span class="hbname">Accountable Numbers — Employee Handbook 2026<small>Federal + Multi-State (TN · CA · NY)</small></span></td>
+          <td>Multi-State</td><td>24</td><td><span class="pill pub">Published</span></td><td>Jul 6, 2026</td>
+          <td><button class="btn btn-ol" style="padding:7px 12px" onclick="startWizard()">Open</button></td>
+        </tr>
+        <tr>
+          <td><span class="hbname">1513 Property Management — Handbook<small>Federal + 1 State (Wisconsin)</small></span></td>
+          <td>+1 State</td><td>18</td><td><span class="pill review">In PPS Review</span></td><td>Jul 7, 2026</td>
+          <td><button class="btn btn-ol" style="padding:7px 12px" onclick="startWizard()">Open</button></td>
+        </tr>
+        <tr>
+          <td><span class="hbname">ABC Studio — Handbook (draft)<small>Federal only</small></span></td>
+          <td>Federal</td><td>12</td><td><span class="pill draft">Draft</span></td><td>Jul 8, 2026</td>
+          <td><button class="btn btn-ol" style="padding:7px 12px" onclick="startWizard()">Open</button></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note" style="margin-top:16px">🛡️ Foundational legal text is drawn deterministically from the verified policy library — never AI-generated. AI assists only with customization and the compliance review.</div>`;
+  window.scrollTo(0,0);
+}
+
+/* ================= WIZARD ================= */
+function startWizard(){STEP=0;renderWizard();}
+function renderWizard(){
+  const stepper=STEPS.map((s,i)=>`<div class="stp ${i===STEP?'active':(i<STEP?'done':'')}"><span class="n">${i<STEP?'✓':i+1}</span>${s}</div>`).join('');
+  document.getElementById('content').innerHTML=`
+    <div class="headrow"><div><h1>Create Handbook</h1><p class="sub">Accountable Numbers · behind admin feature flag · paid tier</p></div>
+      <button class="btn btn-ol" onclick="showLib()">✕ Close</button></div>
+    <div class="stepper">${stepper}</div>
+    <div id="stepbody"></div>
+    <div class="wbtns">
+      <button class="btn btn-ol" onclick="prevStep()" ${STEP===0?'style="visibility:hidden"':''}>← Back</button>
+      ${STEP<STEPS.length-1?'<button class="btn btn-green" onclick="nextStep()">Next step →</button>':'<button class="btn btn-green" onclick="publish()">🚀 Publish to Company Documents</button>'}
+    </div>`;
+  ({0:s1,1:s2,2:s3,3:s4,4:s5}[STEP])();
+  window.scrollTo(0,0);
+}
+function nextStep(){if(STEP<STEPS.length-1){STEP++;renderWizard();}}
+function prevStep(){if(STEP>0){STEP--;renderWizard();}}
+
+/* ---- Step 1: Settings ---- */
+function s1(){
+  document.getElementById('stepbody').innerHTML=`
+  <span class="prefill">✓ Pre-filled from Company Info + Mineral setup — edit as needed</span>
+  <div class="grid2">
+    <div class="card pad">
+      <h2>Handbook settings</h2>
+      <div class="fld"><label>Handbook name</label><input type="text" value="Accountable Numbers — Employee Handbook 2026"><div class="help">Appears on the cover page and is searchable in the Handbook Library.</div></div>
+      <div class="fld"><label>Handbook type</label><select><option>Federal only</option><option selected>Federal + Multi-State</option><option>Federal + 1 State</option></select><div class="help">Drives which state addendums are pulled in.</div></div>
+      <div class="fld"><label>Company name <span class="tok">{{COMPANY-NAME}}</span></label><input id="f-company" type="text" value="Accountable Numbers, Inc." oninput="pv()"></div>
+      <div class="fld"><label>Company logo <span style="color:var(--muted);font-weight:400;font-size:11.5px">(optional)</span></label>
+        <label class="drop" for="lg" id="dropA">🖼️ &nbsp;Click to upload — JPEG, PNG, or GIF. Appears on the cover page.</label>
+        <input id="lg" type="file" accept="image/*" style="display:none" onchange="lgP(event)"></div>
+    </div>
+    <div class="card pad">
+      <h2>Terms &amp; leadership</h2>
+      <div class="fld"><label>Refer to your company as <span class="tok">{{COMPANY-TERM}}</span></label><select id="f-cterm" onchange="pv()"><option>the Company</option><option selected>the Organization</option><option>the Firm</option></select></div>
+      <div class="fld"><label>Refer to employees as <span class="tok">{{EMPLOYEE-TERM}}</span></label><select id="f-eterm" onchange="pv()"><option selected>Team Members</option><option>Employees</option><option>Associates</option><option>Staff</option></select></div>
+      <div class="fld"><label>Refer to managers as <span class="tok">{{MANAGER-SUPERVISOR}}</span></label><select id="f-mterm" onchange="pv()"><option selected>Supervisor</option><option>Manager</option><option>Team Lead</option></select></div>
+      <div class="fld"><label>Head of company <span class="tok">{{HEAD-OF-COMPANY}}</span></label><input type="text" value="Dana Whitfield" placeholder="First and last name"></div>
+      <div class="fld"><label>Head of company title <span class="tok">{{HEAD-OF-COMPANY-TITLE}}</span></label><input type="text" value="Chief Executive Officer"></div>
+      <div class="fld"><label>Primary contact</label><input type="text" value="People Operations Team"><div class="help">Employee point of contact — best practice is the HR/department name.</div></div>
+    </div>
+  </div>
+  <div class="card pad" style="margin-top:2px"><div class="tokprev"><h4>Live merge preview</h4>At <span class="v" id="p-company">Accountable Numbers, Inc.</span>, <span class="v" id="p-cterm">the Organization</span> is committed to our <span class="v" id="p-eterm">Team Members</span>. Questions may be directed to your <span class="v" id="p-mterm">Supervisor</span> or the People Operations Team.</div></div>
+  <div class="note" style="margin-top:16px">📌 On creation, all <b>Optional</b> policies are <b>disabled by default</b> — enable any of them in the Table of Contents.</div>`;
+}
+function pv(){['company','cterm','eterm','mterm'].forEach(k=>{const el=document.getElementById('f-'+k);if(el)document.getElementById('p-'+k).textContent=el.value;});}
+function lgP(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=x=>document.getElementById('dropA').innerHTML='<img src="'+x.target.result+'"><div>'+f.name+' — on the cover page</div>';r.readAsDataURL(f);}
+
+/* ---- Step 2: Employees & States ---- */
+function s2(){
+  document.getElementById('stepbody').innerHTML=`
+  <div class="card pad">
+    <h2>Employee &amp; state information</h2>
+    <p class="cdesc">Add every state where this client has employees, and how many. This determines which state addendums layer onto the federal base.</p>
+    <div class="srow" style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px"><div>STATE</div><div># OF EMPLOYEES</div><div></div></div>
+    <div id="rows">
+      ${row('Tennessee (HQ)',120)}${row('California',14)}${row('New York',7)}
+    </div>
+    <button class="addrow" onclick="addRow()">＋ Add another state</button>
+    <div class="statbar"><div class="s"><b id="ts">3</b><span>states</span></div><div class="s"><b id="te">141</b><span>total employees</span></div><div class="s"><b>Federal + Multi-State</b><span>resulting type</span></div></div>
+  </div>
+  <div class="note" style="margin-top:16px">🧭 Because employees sit in <b>California</b> and <b>New York</b>, those states' required addendums are added automatically in the next step.</div>`;
+  tally();
+}
+function row(sel,v){const opts=STATES.map(s=>`<option ${s===sel||sel.startsWith(s)?'selected':''}>${s}</option>`).join('');return `<div class="srow"><select>${sel.includes('HQ')?'<option selected>'+sel+'</option>':''}${opts}</select><input type="number" value="${v}" oninput="tally()"><button class="rm" onclick="this.closest('.srow').remove();tally()">×</button></div>`;}
+function addRow(){document.getElementById('rows').insertAdjacentHTML('beforeend',row('Texas',0));tally();}
+function tally(){const rs=document.querySelectorAll('#rows .srow');let e=0;rs.forEach(r=>e+=(+r.querySelector('input').value||0));document.getElementById('ts').textContent=rs.length;document.getElementById('te').textContent=e;}
+
+/* ---- Step 3: Table of Contents ---- */
+function s3(){
+  document.getElementById('stepbody').innerHTML=`
+  <div class="card pad">
+    <h2>Table of contents</h2>
+    <p class="cdesc">Required compliance policies are locked on. Optional policies start off — flip them on as needed.</p>
+    <div class="legend">
+      <span class="badge b-req"><span class="dot"></span>Required Compliance</span>
+      <span class="badge b-best"><span class="dot"></span>Best Practice</span>
+      <span class="badge b-custom"><span class="dot"></span>Custom</span>
+      <span class="badge b-opt"><span class="dot"></span>Optional</span>
+    </div>
+    <ul class="toc" id="toc"></ul>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+      <span style="font-size:13px;color:var(--muted)"><b id="tc" style="color:var(--navy)">0</b> policies included</span>
+      <button class="btn btn-ol" onclick="STEP=3;renderWizard()">Open a policy in the editor →</button>
+    </div>
+  </div>`;
+  const ul=document.getElementById('toc');
+  POLICIES.forEach((p,i)=>{
+    ul.insertAdjacentHTML('beforeend',
+      `<li><span class="badge ${badgeClass(p.t)}"><span class="dot"></span>${badgeLabel(p.t)}</span>
+       <span class="name">${p.n}<small>${p.d}</small></span>
+       ${p.n.startsWith('Paid Time Off')?'<button class="edit" onclick="STEP=3;renderWizard()">Edit</button>':''}
+       <label class="sw"><input type="checkbox" ${p.on?'checked':''} ${p.lock?'disabled':''} onchange="POLICIES[${i}].on=this.checked;tcount()"><span class="sl"></span></label></li>`);
+  });
+  tcount();
+}
+function tcount(){const el=document.getElementById('tc');if(el)el.textContent=POLICIES.filter(p=>p.on).length;}
+
+/* ---- Step 4: Review & Compliance ---- */
+function s4(){
+  document.getElementById('stepbody').innerHTML=`
+  <div class="card pad">
+    <h2>Review &amp; edit — Paid Time Off (PTO) <span class="badge b-custom" style="font-size:10px">● Custom</span></h2>
+    <p class="cdesc">Edit templated or custom language. Run a compliance review to catch legal, grammar, and tone issues before it goes to PPS.</p>
+    <div class="toolbar">
+      <button class="btn btn-green" onclick="runReview()">🛡️ Compliance Review</button>
+      <button class="btn btn-ol" onclick="toast('AI rewrite — mockup')">✨ Edit with AI</button>
+      <select onchange="toast('Tone: '+this.value)"><option disabled selected>Change tone…</option><option>More formal</option><option>More casual</option><option>Plain language</option></select>
+    </div>
+    <div class="ew">
+      <div class="doc" id="doc">
+        <h3>Paid Time Off (PTO)</h3>
+        <p><span class="mtok">{{COMPANY-NAME}}</span> provides paid time off to all <span class="mtok">{{EMPLOYEE-TERM}}</span> for rest and personal needs.</p>
+        <p>PTO accrues monthly. <span class="hl hl-flag" data-r="r1">Any unused PTO is forfeited at the end of the year and will not be paid out under any circumstances.</span> Time off should be scheduled in advance.</p>
+        <p><span class="hl hl-gram" data-r="r2">Requests for time off should be submitted to your supervisor and it is approved based on business needs.</span> <span class="hl hl-tone" data-r="r3">Failure to comply with this policy will not be tolerated and may result in disciplinary action.</span></p>
+        <p>Questions may be directed to the <span class="mtok">{{PRIMARY-CONTACT}}</span>.</p>
+      </div>
+      <div class="panel">
+        <div class="ph"><b>Compliance Review</b><span id="phsub">Click "Compliance Review" to scan this policy.</span></div>
+        <div class="empty" id="pEmpty">🛡️<br>No review run yet. The AI Compliance Agent checks legal, grammar &amp; tone against this handbook's states.</div>
+        <div id="pBody" style="display:none">
+          <div class="summary"><span class="s" style="color:var(--flag)">● 1 Compliance</span><span class="s" style="color:var(--best)">● 1 Grammar</span><span class="s" style="color:var(--green-d)">● 1 Tone</span></div>
+          <div id="rlist"></div>
+          <div class="escal">⚖️ <b>Custom / edited language.</b> This policy routes to the <b>People Processes compliance team</b> for human review (reusing the existing Draft → Approved workflow) before publish.
+            <div class="row"><button class="btn btn-nv" style="padding:7px 11px" onclick="document.getElementById('es').textContent='✓ Sent — awaiting PPS review';toast('PPS compliance team notified')">Send to PPS Review</button><span id="es" style="font-size:11px;font-weight:600;color:#b7791f">Status: Draft</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function runReview(){
+  document.getElementById('doc').classList.add('reviewed');
+  document.getElementById('pEmpty').style.display='none';
+  document.getElementById('pBody').style.display='block';
+  document.getElementById('phsub').textContent='3 items found — review before sending.';
+  const box=document.getElementById('rlist');box.innerHTML='';
+  FINDINGS.forEach(f=>{
+    const d=document.createElement('div');d.className='rcard '+f.cls;
+    d.innerHTML=`<div class="rtag">${f.tag}</div><div class="q">${f.q}</div><p class="ex">${f.ex}</p>`+
+      (f.url?`<a class="law" href="${f.url}" target="_blank" rel="noopener">📖 ${f.law} ↗</a>`:`<span class="law" style="color:var(--muted)">${f.law}</span>`)+
+      `<div class="acts"><button class="fix" onclick="toast('Suggested fix applied — mockup')">Apply fix</button><button onclick="toast('Dismissed')">Dismiss</button></div>`;
+    d.onmouseenter=()=>tglHl(f.id,true);d.onmouseleave=()=>tglHl(f.id,false);
+    box.appendChild(d);
+  });
+  toast('Compliance review complete — 3 items flagged');
+}
+function tglHl(id,on){const el=document.querySelector('.hl[data-r="'+id+'"]');if(el)el.classList.toggle('act',on);}
+
+/* ---- Step 5: Publish ---- */
+function s5(){
+  document.getElementById('stepbody').innerHTML=`
+  <div class="grid2">
+    <div class="card pad">
+      <h2>Ready to publish</h2>
+      <p class="cdesc">The compiled handbook will be saved to the client's Company Documents and the standard distribution flow will run.</p>
+      <ul class="checklist">
+        <li><span class="ck">✓</span> 24 policies included · optional policies you enabled</li>
+        <li><span class="ck">✓</span> Federal base + California &amp; New York addendums</li>
+        <li><span class="ck">✓</span> All merge tokens resolved (no unresolved {{…}})</li>
+        <li><span class="ck">✓</span> Custom PTO policy approved by PPS compliance</li>
+        <li><span class="ck">✓</span> Cover page with company logo</li>
+      </ul>
+      <div class="fld" style="margin-top:16px"><label>Save to Company Documents as</label><select><option selected>Category: Policies</option><option>Category: Handbook (new)</option></select></div>
+      <label style="display:flex;align-items:center;gap:10px;font-size:13px;margin-top:6px"><span class="sw"><input type="checkbox" checked><span class="sl"></span></span> Require employee <b>acknowledgement</b> (sign-off tracking)</label>
+    </div>
+    <div class="card pad">
+      <h2>Cover preview</h2>
+      <div class="cover">
+        <div class="logo">🏢</div>
+        <h3>Accountable Numbers, Inc.</h3>
+        <p>Employee Handbook</p><p>2026 Edition</p>
+        <p style="margin-top:14px;font-size:11.5px">Federal + Multi-State (TN · CA · NY)</p>
+      </div>
+    </div>
+  </div>`;
+}
+function publish(){toast('Published to Company Documents ✓ — distribution + acknowledgement flow started');setTimeout(showLib,900);}
+
+/* ---- toast ---- */
+function toast(m){const t=document.getElementById('toast');t.innerHTML=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400);}
+
+showLib();
+</script>
+</body>
+</html>
